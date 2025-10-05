@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkyScope</title>
+
+  <!-- Leaflet CSS -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet/dist/leaflet.css"
+  />
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+</head>
+<body>
+
+  <!-- Full-screen video background -->
+  <video id="bgVideo" autoplay muted loop playsinline>
+    <source src="videos/cloudy.mp4" type="video/mp4">
+  </video>
+
+  <!-- Overlay for readability -->
+  <div class="overlay"></div>
+
+  <div id="app">
+    <header>
+      <h1>SkyScope</h1>
+      <p>Advanced Weather Forecast Dashboard</p>
+    </header>
+
+    <!-- User Input Section -->
+    <section id="inputs">
+      <input type="text" id="city" placeholder="Enter city">
+      <input type="date" id="date">
+      <button id="predictBtn">Predict Weather</button>
+      <!-- New AR Button -->
+      <button id="arBtn">View Weather in AR</button>
+    </section>
+
+    <!-- Map Section -->
+    <section id="mapSection">
+      <p>Select location on map (or type city above):</p>
+      <div id="map"></div>
+    </section>
+
+    <!-- Weather Metric Cards -->
+    <section id="dashboard">
+      <div id="cardsContainer">
+        <div class="weather-card" id="tempCard">
+          <h3>🌡 Temperature</h3>
+          <p id="maxTemp">Maximum Air Temperature: -- °F / -- °C</p>
+          <p id="minTemp">Minimum Air Temperature: -- °F / -- °C</p>
+        </div>
+
+        <div class="weather-card" id="precipCard">
+          <h3>🌧 Precipitation</h3>
+          <p id="totalPrecip">Total Rainfall/Snowfall: -- inches / -- mm</p>
+          <p id="probPrecip">Probability of Precipitation: --%</p>
+        </div>
+
+        <div class="weather-card" id="windCard">
+          <h3>💨 Wind</h3>
+          <p id="windSpeed">Maximum Wind Speed: -- mph / -- m/s</p>
+        </div>
+
+        <div class="weather-card" id="airQualityCard">
+          <h3>🌫 Air Quality</h3>
+          <p id="airQuality">AOD / Dust Concentration: -- μg/m³ / --</p>
+        </div>
+
+        <div class="weather-card" id="summaryCard">
+          <h3>⚡ Weather Summary</h3>
+          <p id="summaryText">Overall Discomfort Index: --</p>
+          <p id="summaryDetails">Brief description of conditions: --</p>
+        </div>
+
+        <div class="weather-card" id="activityCard">
+          <h3>Plan Your Day: Weather-Based Suggestions</h3>
+          <p id="activityText">No suggestions yet. Enter a city and date to see recommended activities!</p>
+        </div>
+      </div>
+
+      <!-- Chart -->
+      <canvas id="weatherChart"></canvas>
+
+      <!-- Download CSV Button -->
+      <button id="downloadBtn">Download CSV</button>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
